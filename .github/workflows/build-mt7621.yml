@@ -20,8 +20,10 @@ jobs:
 
       - name: Download ImmortalWrt SDK
         run: |
-          BASE_URL="https://immortalwrt.org"
+          HOST="downloads.immortalwrt.org"
+          BASE_URL="https://${HOST}/releases/25.12.2/targets/ramips/mt7621/"
           SDK_FILE=$(curl -s "$BASE_URL" | grep -oE 'immortalwrt-sdk-25\.12\.2-ramips-mt7621[^"]+\.tar\.zst' | head -n 1)
+          echo "Downloading: ${BASE_URL}${SDK_FILE}"
           wget -q "${BASE_URL}${SDK_FILE}" -O sdk.tar.zst
           tar --zstd -xf sdk.tar.zst
           mv immortalwrt-sdk-* sdk
